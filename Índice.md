@@ -1,1 +1,0 @@
-[Geração de template](wiki/geracao-template)
