@@ -68,3 +68,10 @@ O primeiro é a versão final do _template_ com a definição de cada uma das re
 O segundo é um _preview_ das regiões que foram interpretadas, contendo em cada uma das regiões o identificador que foi atribuído e um ponto desenhado no centro de massa.
 
 ## Através da _interface_ do sistema
+
+Para **facilitar a criação do gerador do _template_** é possível utilizar a _interface_ de criação disponibilizada junto com a aplicação. Nela é os conjuntos de regiões são visualmente definidos e o arquivo gerador é criado.
+
+Será considerado que a aplicação instalada está disponível através do endereço `http://localhost/tarsius`. 
+
+
+
