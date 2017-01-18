@@ -73,5 +73,19 @@ Para **facilitar a criação do gerador do _template_** é possível utilizar a 
 
 Será considerado que a aplicação instalada está disponível através do endereço `http://localhost/tarsius`. 
 
+1. Acesse `http://localhost/tarsius`
+2. Clique na aba templates
+3. Clique em 'Novo template' no menu lateral
+4. Informe um nome para o template 
+5. Faça o _upload_ da imagem base para geração do template.
+
+![Etapas upload imagem base](https://s3-us-west-2.amazonaws.com/tarsius/acesso-novo-template.gif)
+
+
+
+
+
+
+
 
 
