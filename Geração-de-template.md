@@ -39,8 +39,32 @@ return [
   ],
 ];
 ```
-Neste exemplo é definido o 'nome' do template e as regiões que ele possui. Para cada região alguns campos devem ser informados, acima uma região do tipo OCR numérico (tipo 1) é definida, junto com o seu identificador 'id' e o local onde se encontra na imagem (p1 e p2). Detalhes para configurar o gerador de _template_ podem ser encontradas em [Configuração gerador _template_](wiki/gerador-template)
+Neste exemplo é definido o 'nome' do template e as regiões que ele possui. Para cada região alguns campos devem ser informados, acima uma região do tipo OCR numérico (tipo 1) é definida, junto com o seu identificador 'id' e o local onde se encontra na imagem (p1 e p2). Detalhes para configurar o gerador de _template_ podem ser encontradas em [Configuração gerador _template_](wiki/Configuração-gerador-template)
 
 ## Usando linha de comando
+
+Vamos simular a geração de um _template_ de nome `demo`. Sendo assim, primeiro é preciso criar um diretório em data/template de nome `demo`. 
+
+> crie o diretório `data/template/demo`
+
+Após e cole a imagem que servirá de base para geração do template. Esta imagem deve ter o nome `base.jpg` e possuir as regiões de interesse destacadas/preenchidas com pontos pretos (como na [imagem de exemplo](https://github.com/ufrgs/tarsius/blob/master/tarsius/tests/images/i1.jpg)).
+
+> cole a imagem `base.jpg` no diretório `data/template/demo`
+
+É preciso definir o arquivo gerador do _template_, sendo assim crie o arquivo `gerador.php` com a definição das regiões da imagem. (Informações sobre como definir o arquivo gerador em [Configuração gerador _template_](wiki/Configuração-gerador-template))
+
+> crie o arquivo `gerador.php` em `data/template/demo`
+
+Com os arquivos `base.jpg` e `gerador.php` no diretório `data/template/demo` basta executar o gerador do _template_. As principais funções estão disponíveis para execução em linha de comando ou através da interface. As disponíveis para linha de comando estão listadas e explicadas em [Usando a linha de comando](wiki/Usando-linha-de-comando).
+
+Estando na raiz da aplicação, execute:
+
+> php web/protected/tarsius template --nome=demo
+
+A mensagem `Template 'demo' gerado.` aparecerá se a execução finalizar com sucesso, e o diretório `data/template/demo` possuirá dois novos arquivos: `template.json` e `template.png`.
+
+O primeiro é a versão final do _template_ com a definição de cada uma das regiões de interesse da imagem, como o [arquivo de _template_ de exemplo](https://github.com/ufrgs/tarsius/blob/master/tarsius/tests/templates/template.json) mostrado acima.
+
+O segundo é um _preview_ das regiões que foram interpretadas, contendo em cada uma das regiões o identificador que foi atribuído e um ponto desenhado no centro de massa.
 
 ## Através da _interface_ do sistema
