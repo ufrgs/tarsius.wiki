@@ -51,19 +51,117 @@ O atributo `id` assim como os atributos `casoTrue` e `casoFalse` (utilizados par
 ```php
   'id' => 'nome-unico',
 // ou
-  'id' => function ($l, $b, $o) {
-    return $l . $b . $o; // ou qualquer outra combinação que gere um identificador único
+  'id' => function ($b, $l, $o) {
+    return $b . $l . $o; // ou qualquer outra combinação que gere um identificador único
   }
 ```
 
 Quando o conjunto possui somente um região o `id` pode ser somente um string. Porém quando o conjunto especifica mais de uma região, por exemplo, o conjunto de elipses usados na folha de respostas, é preciso definir uma função que atribua um identificador único para cada uma das regiões do conjunto. Detalhes sobre o significado das variáveis `$b`, `$l` e `$o` estão abaixo no tópico 'Configuração conjunto de elipses'.
 
+##### Atributos p1 e p2
+
+Os atributos `p1` e `p2` definem, respectivamente, o ponto superior esquerdo e o ponto inferior direito (em pixel) da parte da imagem onde o conjunto deve ser interpretado.
+
+## Configuração conjunto OCR
+
+Define um região onde será feito o OCR numérico. Não possui nenhuma configuração além dos atributos obrigatórios. Abaixo um exemplo com a definição completa de um template que possua somente um região, sendo essa do `tipo` 1.
+
+```php
+<?php
+return [
+  'nome' => 'demo',
+  'regioes' => [
+    [
+      'tipo' => 1,
+      'id' => 'template',
+      'p1' => [38,3171],
+      'p2' => [400,3282],
+    ],
+  ],
+];
+```
+
+O resultado do processamento dessa região será o OCR realizado.
+
+## Configuração conjunto de elipses
+
+Para definir um conjunto de elipses é preciso especificar quantas quais objetos (conjunto de pontos pretos) devem ser considerados.
+
+Os seguintes atributos devem ser adicionados para especificar um conjunto de elipses.
+
+* `colunasPorLinha`
+* `agrupaObjetos`
+* `minArea`
+* `maxArea`
+* `casoTrue`
+* `casoFalse`
+
+##### Atributos colunasPorLinha e agrupaObjetos
+
+Esses atributos alteram a forma como os contadores `$b`, `$l` e `$o` serão incrementados.  
+
+O atributo `colunasPorLinha` simplesmente informa para o gerador quantas elipses foram uma linha, ou seja, a quantidade de colunas por linha. Para a [imagem de exemplo sendo utilizada](https://github.com/ufrgs/tarsius/blob/master/tarsius/tests/images/i1.jpg) as regiões de preenchimento de respostas possuem 20 colunas a cada linha, portanto:
+
+```php
+  'colunasPorLinha' => 20,
+```
+
+O atributo `agrupaObjetos` define como **dentro de cada linha** os objetos da imagem serão agrupados. Neste exemplo queremos agrupar as questões de 5 em 5 formando a relação das alternativas de 'A' a 'E'. Portanto:
+
+```php
+  'agrupaObjetos' => 5,
+```
+
+Tal configuração fará com que os contadores `$b`, `$l` e `$o`, os quais significam, respectivamente, contador de **b**loco, contador de **l**inha e contador e de **o**bjeto possuam os seguintes valores:
+
+* `$b {0,1,2,3}` representando cada um dos blocos de questões (1-25, 26-50, 51-75 e 76-100)
+* `$l {0,1,...,25}` representando cada uma das questões **dentro de um bloco**
+* `$o {0,1,2,3,4}` representando cada um dos objetos dentro de uma linha
+
+A valores atribuídos para `colunasPorLinha` e para `agrupaObjetos` possibilitaram que o contador `$o` possa ser utilizado para definir o retorno em `casoTrue` para todas as elipses no conjunto.
+
+##### Atributo casoTrue
+
+Define o valore retornado caso a elipse seja considerada como preenchida. No exemplo que está sendo tratado queremos o retorno 'A', 'B', 'C', 'D' e 'E' para as elipses de cada uma das questões da folha (de 1 a 100). Como comentado anteriormente o atributo `casoTrue` aceita como valor uma _string_ ou uma função PHP.
+
+Para obter o resultado de retorno como descrito acima é preciso utiliza uma função PHP e considerar o valor do contado de objetos `$o` para definir a saída. Sendo assim, a função de definição de retorno caso a elipses esteja preenchida será:
+
+```php
+  'casoTrue' => function($b,$l,$o) { 
+    switch ($o){
+      case 0: return 'A';
+      case 1: return 'B';
+      case 2: return 'C';
+      case 3: return 'D';
+      case 4: return 'E';
+    }
+  },
+```
+
+##### Atributo casoFalse
+
+O atributo `casoFalse` define o valor de retorno caso a elipse não seja considerada preenchida. Assim como o atributo `casoTrue` o valor deste atributo pode ser uma _string_ ou uma função PHP. 
+
+Para este exemplo todas as regiões consideradas não preenchidas terão o mesmo valore de retorno, no caso 'W'. Portante a definição será:
+
+```php
+  'casoFalse' => 'W',
+```
 
 
 
-##### Atributo p1 e p2
 
-Os atributos `p1` e `p2` devem possuir, cada um, o ponto 
+
+
+
+
+
+
+
+
+
+
+
 
 
 
