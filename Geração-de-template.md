@@ -79,6 +79,31 @@ Será considerado que a aplicação instalada está disponível através do ende
 - Informe um nome para o template 
 - Faça o _upload_ da imagem base para geração do template.
 
-![Etapas upload imagem base](https://s3-us-west-2.amazonaws.com/tarsius/acesso-novo-template.gif)
+![imagem etapas upload imagem base](https://s3-us-west-2.amazonaws.com/tarsius/acesso-novo-template.gif)
 
-Após fazer o _upload_ da imagem base para geração do tempalte a interface de criação será mostrar. Nela é preciso selecioar as regiões da imagem que serão consideradas e informar suas características.
+Após fazer o _upload_ da imagem base para geração do template a interface de criação será mostrada. Nela é preciso selecionar as regiões da imagem que serão consideradas e informar suas características.
+
+Neste exemplo somente a região com as elipses de respostas precisa ser selecionada. Após a seleção alguns parâmetros precisam ser especificados.
+
+- Clique primeiro na canto **inferior esquerdo** da região de interesse
+- Mova o mouse até um segundo ponto de forma que a região de interesse forme um retângulo
+- informe a quantidade de colunas que os objetos formam
+- informe a forma que os objetos serão agrupados.
+- defina a área mínima (quantidade de ponto pretos) mínima e máxima para que um região seja considerado de  interesse.
+- informe o `identificador` para o conjunto de regiões
+- informe a `valor resultante` caso a elipse seja considerada preenchida
+- informe a `valor resultante` caso a elipse não seja considerada preenchida
+
+![imagem etapas criação template](![Etapas upload imagem base](https://s3-us-west-2.amazonaws.com/tarsius/acesso-novo-template.gif))
+
+
+
+
+
+
+
+
+
+
+
+
