@@ -218,6 +218,20 @@ Por exemplo, para agrupar todos os resultados das interpretações das elipses e
 
 Dessa forma, após a aplicação do _template_, além do resultado individuais de cada uma das regiões também haverá um identificador com o nome de 'respostas' que conterá a concatenação dos resultados das regiões selecionadas pela [expressão regular](https://secure.php.net/manual/pt_BR/regex.examples.php) `'/^e_.*$/'`, a qual busca todas as regiões que tenham identificador iniciando com 'e_'.
 
+##### Atributo validaReconhecimento
+
+Algumas imagens podem possuir um identificar de _template_, em geral, um número fixo para todas as imagens de um trabalho. Para garantir que o _template_ seja aplicado somente em imagens para o qual ele foi definido o atributo `validaReconhecimento` pode ser utilizado. Quando o valor definido em `validaReconhecimento` for diferente do valor de retorno esperado para certa região, um erro de processamento será disparado e a imagem não terá o seu processamento exportado.
+
+Por exemplo, caso a região 'template' representasse um OCR sobre uma posição das imagens onde o resultado esperado e sempre o mesmo, digamos '123456'. O atributo `validaReconhecimento` pode ser definido da seguinte forma:
+
+```php
+  'validaReconhecimento' => ['template','123456'],
+```
+
+Desta forma sempre que uma imagem incorreta ou com problemas (de cabeça para baixo, por exemplo) for processada, os resultados da interpretação (certamente incorretos) não serão exportados.
+
+
+
 
 
 
