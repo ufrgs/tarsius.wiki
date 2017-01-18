@@ -16,6 +16,8 @@ Os campos obrigatórios para definição do _template_ são:
 
 Os campos "refAncoras", "formatoSaida" e "validaReconhecimento" não são obrigatórios.
 
+Os _templates_ devem ser armazenados em data/template/\<nome>, sendo \<nome> o identificador do _template_. (O diretório data/template é criado durante a instalação).
+
 ## Gerador de _template_
 
 Como mostrado no arquivo de _template_ acima, cada uma das regiões da imagem teve o seu tipo e sua posição definida. Porém, somente a área de respostas do candidato possui 25 linhas e 20 colunas totalizando 500 regiões, definir manualmente de posição de cada uma delas é um trabalho penoso.
