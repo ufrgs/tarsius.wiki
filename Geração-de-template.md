@@ -85,16 +85,31 @@ Após fazer o _upload_ da imagem base para geração do template a interface de 
 
 Neste exemplo somente a região com as elipses de respostas precisa ser selecionada. Após a seleção alguns parâmetros precisam ser especificados.
 
+- Pressiona a tecle 'e' para informar que o tipo de região que será informada é um conjunto de elipses
 - Clique primeiro na canto **inferior esquerdo** da região de interesse
 - Mova o mouse até um segundo ponto de forma que a região de interesse forme um retângulo
-- informe a quantidade de colunas que os objetos formam
-- informe a forma que os objetos serão agrupados.
-- defina a área mínima (quantidade de ponto pretos) mínima e máxima para que um região seja considerado de  interesse.
-- informe o `identificador` para o conjunto de regiões
-- informe a `valor resultante` caso a elipse seja considerada preenchida
-- informe a `valor resultante` caso a elipse não seja considerada preenchida
+- Informe a quantidade de colunas que os objetos formam
+- Informe a forma que os objetos serão agrupados.
+- Defina a área mínima (quantidade de ponto pretos) mínima e máxima para que um região seja considerado de  interesse.
+- Informe o `identificador` para o conjunto de regiões
+- Informe a `valor resultante` caso a elipse seja considerada preenchida
+- Informe a `valor resultante` caso a elipse não seja considerada preenchida
+- Clique em 'Gerar template' e aguarde.
 
-![imagem etapas criação template](![Etapas upload imagem base](https://s3-us-west-2.amazonaws.com/tarsius/acesso-novo-template.gif))
+![imagem etapas criação template](https://s3-us-west-2.amazonaws.com/tarsius/selecao-de-regiao.gif)
+
+Detalhes sobre o significado dos campos descritos acima podem ser encontrados em [Configuração gerador _template_](wiki/Configuração-gerador-template).
+
+O _template_ recém criado estará disponível no diretório `data/template/demo` e conterá os arquivos `base.jpg`, `gerador.php`, `template.json` e `template.png`. Sendo, respectivamente, uma cópia da imagem de base utilizada para geração do template, o arquivo gerador criado a partir da tela criação, o arquivo final de _template_ que será usado para o processamento do trabalho e uma imagem de preview com as regiões que foram consideradas no _template_.
+
+Alterações no _template_ podem ser feitas editando diretamente o arquivo `gerador.php`. Após cada alteração é preciso executá-lo novamente. Para tal, é possível usar a linha de comando como descrito no tópico anterior ou clicar em 'Aplicar edição' na lista de templates disponíveis.
+
+Abaixo exemplo de como visualizar o resultado (imagem `template.png`) do _template_ recém criado. 
+
+
+
+ 
+
 
 
 
