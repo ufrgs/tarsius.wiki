@@ -117,7 +117,13 @@ Tal configuração fará com que os contadores `$b`, `$l` e `$o`, os quais signi
 * `$l {0,1,...,25}` representando cada uma das questões **dentro de um bloco**
 * `$o {0,1,2,3,4}` representando cada um dos objetos dentro de uma linha
 
-A valores atribuídos para `colunasPorLinha` e para `agrupaObjetos` possibilitaram que o contador `$o` possa ser utilizado para definir o retorno em `casoTrue` para todas as elipses no conjunto.
+Os valores atribuídos para `colunasPorLinha` e para `agrupaObjetos` possibilitaram que o contador `$o` possa ser utilizado para definir o retorno em `casoTrue` para todas as elipses no conjunto.
+
+Abaixo um **exemplo com outro conjunto de elipses** de como os valores dos contadores `$b`, `$l` e `$o` são incrementados. Neste exemplo o valore de `colunasPorLinha` é 10 e `agrupaObjetos` é 5.
+
+![Exemplo definição contares em conjunto](https://s3-us-west-2.amazonaws.com/tarsius/exemplo-template.png)
+
+Em azul o contador de bloco `$b`, em verde o contador de linha dentro de cada bloco `$l` e em vermelho o contador de objetos dentro de cada linha `$o`.
 
 ##### Atributo casoTrue
 
