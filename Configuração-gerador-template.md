@@ -32,13 +32,39 @@ As configurações dos conjuntos serão detalhadas no tópico 'Configuração do
 
 Os atributos `tipo`, `id`, `p1` e `p2` são obrigatórios para definir qualquer tipo de conjunto. Eles representam, respectivamente, o tipo, o identificador das regiões, o ponto **superior esquerdo** e o ponto **inferior direito** (formando um retângulo) do conjunto.
 
-O atributo `id` assim como os atributos `casoTrue` e `casoFalse`, utilizados para conjuntos de elipses, podem ser uma _string_ ou uma função PHP que permita a definição de um identificador único para cada região dentro do conjunto. A assinatura da função será sempre a seguinte.
+
+##### Atributo tipo
+
+O atributo `tipo` pode conter o valores
+
+* 0: conjunto de elipses
+* 1: OCR numérico
 
 ```php
-function ($l, $b, $o) {
-  return // algum identificador que seja único dentro do conjunto
-}
+  'tipo' => 0, // ou 1
 ```
+
+##### Atributo id
+
+O atributo `id` assim como os atributos `casoTrue` e `casoFalse` (utilizados para conjuntos de elipses) podem ser uma _string_ ou uma função PHP que permita a definição de um identificador único para cada região dentro do conjunto. A assinatura da função será sempre a seguinte.
+
+```php
+  'id' => 'nome-unico',
+// ou
+  'id' => function ($l, $b, $o) {
+    return $l . $b . $o; // ou qualquer outra combinação que gere um identificador único
+  }
+```
+
+Quando o conjunto possui somente um região o `id` pode ser somente um string. Porém quando o conjunto especifica mais de uma região, por exemplo, o conjunto de elipses usados na folha de respostas, é preciso definir uma função que atribua um identificador único para cada uma das regiões do conjunto. Detalhes sobre o significado das variáveis `$b`, `$l` e `$o` estão abaixo no tópico 'Configuração conjunto de elipses'.
+
+
+
+
+##### Atributo p1 e p2
+
+Os atributos `p1` e `p2` devem possuir, cada um, o ponto 
+
 
 
 
