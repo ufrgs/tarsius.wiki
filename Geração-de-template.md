@@ -104,7 +104,9 @@ O _template_ recém criado estará disponível no diretório `data/template/demo
 
 Alterações no _template_ podem ser feitas editando diretamente o arquivo `gerador.php`. Após cada alteração é preciso executá-lo novamente. Para tal, é possível usar a linha de comando como descrito no tópico anterior ou clicar em 'Aplicar edição' na lista de templates disponíveis.
 
-Abaixo exemplo de como visualizar o resultado (imagem `template.png`) do _template_ recém criado. 
+Abaixo exemplo de como visualizar o resultado (imagem `template.png`) do _template_ recém criado, de com acessar a página de edição do arquivo gerador e de como aplicar as alterações realizadas. 
+
+![imagem ver resultado](https://s3-us-west-2.amazonaws.com/tarsius/ver-resultado.gif)
 
 
 
