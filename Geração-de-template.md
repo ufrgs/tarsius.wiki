@@ -63,7 +63,7 @@ Estando na raiz da aplicação, execute:
 
 A mensagem `Template 'demo' gerado.` aparecerá se a execução finalizar com sucesso, e o diretório `data/template/demo` possuirá dois novos arquivos: `template.json` e `template.png`.
 
-O primeiro é a versão final do _template_ com a definição de cada uma das regiões de interesse da imagem, como o [arquivo de _template_ de exemplo](https://github.com/ufrgs/tarsius/blob/master/tarsius/tests/templates/template.json) mostrado acima.
+O primeiro é a versão final do _template_ com a definição de cada uma das regiões de interesse da imagem. (como o [arquivo de _template_ de exemplo](https://github.com/ufrgs/tarsius/blob/master/tarsius/tests/templates/template.json) mostrado acima).
 
 O segundo é um _preview_ das regiões que foram interpretadas, contendo em cada uma das regiões o identificador que foi atribuído e um ponto desenhado no centro de massa.
 
