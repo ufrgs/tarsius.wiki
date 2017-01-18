@@ -39,7 +39,7 @@ return [
   ],
 ];
 ```
-Neste exemplo é definido o 'nome' do template e as regiões que ele possui. Para cada região alguns campos devem ser informados, acima uma região do tipo OCR numérico (tipo 1) é definida, junto com o seu identificador 'id' e o local onde se encontra na imagem (p1 e p2). Detalhes para configurar o gerador de _template_ podem ser encontradas em [Configuração gerador _template_](wiki/Configuração-gerador-template)
+Neste exemplo é definido o 'nome' do template e as regiões que ele possui. Para cada região alguns campos devem ser informados, acima uma região do tipo OCR numérico (tipo 1) é definida, junto com o seu identificador 'id' e o local onde se encontra na imagem (p1 e p2). Detalhes para configurar o gerador de _template_ podem ser encontradas em [Configuração gerador _template_](https://github.com/ufrgs/tarsius/wiki/Configura%C3%A7%C3%A3o-gerador-template)
 
 ## Usando linha de comando
 
@@ -51,7 +51,7 @@ Após e cole a imagem que servirá de base para geração do template. Esta imag
 
 > cole a imagem `base.jpg` no diretório `data/template/demo`
 
-É preciso definir o arquivo gerador do _template_, sendo assim crie o arquivo `gerador.php` com a definição das regiões da imagem. (Informações sobre como definir o arquivo gerador em [Configuração gerador _template_](wiki/Configuração-gerador-template))
+É preciso definir o arquivo gerador do _template_, sendo assim crie o arquivo `gerador.php` com a definição das regiões da imagem. (Informações sobre como definir o arquivo gerador em [Configuração gerador _template_](https://github.com/ufrgs/tarsius/wiki/Configura%C3%A7%C3%A3o-gerador-template))
 
 > crie o arquivo `gerador.php` em `data/template/demo`
 
@@ -98,7 +98,7 @@ Neste exemplo somente a região com as elipses de respostas precisa ser selecion
 
 ![imagem etapas criação template](https://s3-us-west-2.amazonaws.com/tarsius/selecao-de-regiao.gif)
 
-Detalhes sobre o significado dos campos descritos acima podem ser encontrados em [Configuração gerador _template_](wiki/Configuração-gerador-template).
+Detalhes sobre o significado dos campos descritos acima podem ser encontrados em [Configuração gerador _template_](https://github.com/ufrgs/tarsius/wiki/Configura%C3%A7%C3%A3o-gerador-template).
 
 O _template_ recém criado estará disponível no diretório `data/template/demo` e conterá os arquivos `base.jpg`, `gerador.php`, `template.json` e `template.png`. Sendo, respectivamente, uma cópia da imagem de base utilizada para geração do template, o arquivo gerador criado a partir da tela criação, o arquivo final de _template_ que será usado para o processamento do trabalho e uma imagem de preview com as regiões que foram consideradas no _template_.
 
