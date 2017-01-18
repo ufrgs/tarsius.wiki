@@ -32,7 +32,6 @@ As configurações dos conjuntos serão detalhadas no tópico 'Configuração do
 
 Os atributos `tipo`, `id`, `p1` e `p2` são obrigatórios para definir qualquer tipo de conjunto. Eles representam, respectivamente, o tipo, o identificador das regiões, o ponto **superior esquerdo** e o ponto **inferior direito** (formando um retângulo) do conjunto.
 
-
 ##### Atributo tipo
 
 O atributo `tipo` pode conter o valores
@@ -148,7 +147,50 @@ Para este exemplo todas as regiões consideradas não preenchidas terão o mesmo
   'casoFalse' => 'W',
 ```
 
+##### Atributos minArea e maxArea
 
+Definem a área mínima e a área máxima para considerar um objeto (conjunto conectado de pontos pretos) como uma região de interesse.
+
+A quantidade de pixel pretos que compõem o objeto definem sua área. 
+
+## Versão completa do arquivo gerador
+
+Considerando todas a imagem de teste em uso e as etapas realizadas nos tópicos acima, a versão completa do gerador de template para a imagem considerando duas regiões, uma de OCR numérico e outra com várias elipses, será o seguinte:
+
+```php
+return [
+  'nome' => 'demo',
+  'regioes' => [
+    [
+      'tipo' => 0,
+      'p1' => [50,1493],
+      'p2' => [2225,2674],
+      'colunasPorLinha' => 20,
+      'agrupaObjetos' => 5,
+      'minArea' => 300,
+      'maxArea' => 3000,
+      'id' => function($b,$l,$o) {
+        return "e_{$b}_{$l}_{$o}";
+      },
+      'casoTrue' => function($b,$l,$o) { 
+        switch ($o){
+          case 0: return 'A';
+          case 1: return 'B';
+          case 2: return 'C';
+          case 3: return 'D';
+          case 4: return 'E';
+        }
+      },
+      'casoFalse' => 'W',
+    ],[
+      'tipo' => 1,
+      'id' => 'template',
+      'p1' => [38,3171],
+      'p2' => [400,3282],
+    ],
+  ],
+];
+```
 
 
 
