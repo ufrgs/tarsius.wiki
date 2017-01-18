@@ -192,10 +192,31 @@ return [
 ];
 ```
 
+## Definição atributos gerais
 
+Outros atributos podem ser definidos no gerador de template.
 
+Além do `nome` e das `regioes` já descritos acima, os seguintes atributos estão disponíveis.
 
+* `formatoSaida`
+* `validaReconhecimento`
 
+##### Atributo formatoSaida
+
+O resultado de um processamento usando certo _template_ retorna uma lista com todos os identificadores e os valores interpretados para cada um deles. Para agrupar os resultados é possível utilizar o atributo `formatoSaida`, nele é possível definir quais as regiões do _template_ devem ser agrupadas e em qual ordem ('ASC' ou 'DESC', para ascendente e descendente, respectivamente).
+
+Por exemplo, para agrupar todos os resultados das interpretações das elipses em um único campo, basta definir o atributo `formatoSaida` da seguinte forma.
+
+```php
+  'formatoSaida' => [
+    'respostas' => [
+      'match' => '/^e_.*$/',
+      'sort' => 'ASC',
+    ],
+  ],
+```
+
+Dessa forma, após a aplicação do _template_, além do resultado individuais de cada uma das regiões também haverá um identificador com o nome de 'respostas' que conterá a concatenação dos resultados das regiões selecionadas pela [expressão regular](https://secure.php.net/manual/pt_BR/regex.examples.php) `'/^e_.*$/'`, a qual busca todas as regiões que tenham identificador iniciando com 'e_'.
 
 
 
