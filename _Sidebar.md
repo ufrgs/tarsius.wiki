@@ -4,3 +4,4 @@
 3. [Criação de um trabalho](https://github.com/ufrgs/tarsius/wiki/Cria%C3%A7%C3%A3o-e-configura%C3%A7%C3%A3o-de-um-trabalho)
   - [Configurações de processamento](https://github.com/ufrgs/tarsius/wiki/Configura%C3%A7%C3%B5es-de-processamento-do-trabalho)
   - [Configurações de exportação](https://github.com/ufrgs/tarsius/wiki/Configura%C3%A7%C3%B5es-de-exporta%C3%A7%C3%A3o-do-trabalho)
+4. [Processo de interpretação de uma imagem](https://github.com/ufrgs/tarsius/wiki/Processo-de-interpreta%C3%A7%C3%A3o-de-uma-imagem)
