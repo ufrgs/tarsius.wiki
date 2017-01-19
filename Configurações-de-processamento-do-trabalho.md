@@ -19,17 +19,43 @@ Quatro classes de configurações serão mostradas: `Básico`, `Geral`, `Busca d
 Somente um nome a ser atribuído para o perfil, usado somente para facilitar a identificação de suas principais características.
 
 ## Configurações gerais
+
 #### Atributo `Habilitar depuração`
+
+Se deve gerar dados intermediários para visualização e análise dos resultados parciais obtidos durante o processamento ou não. Valore `0` ou `1`. Os arquivos de _debug_ ficarão disponíveis em `data/runtime`. *O desempenho será gravemente afetado* quando este atributo estiver com valor `1`.
+
 #### Atributo `Threshold`
 
+Corte entre _pixel_ pretos e brancos. Pontos com tom de cinza abaixo do valor definido serão considerados preto.
+Valor entre `0` e `255`.
+
 ## Configurações da Busca das âncoras
+
+> A localização das âncoras é o primeiro passo para interpretar as regiões da imagem. A busca das âncoras é feita através da comparação de [imagens pré-definidas](https://github.com/ufrgs/tarsius/blob/master/tarsius/src/static/ancora1.jpg) com os objetos contidos na imagem. Os parâmetros abaixo configuram como a busca deve ser feita e as características do objeto procurado.
+
+
+Se você não sabe o significado de âncora nesse contexto, entenda primeiro como funciona o [Processo de interpretação de uma imagem](https://github.com/ufrgs/tarsius/wiki/Processo-de-interpretação-de-uma-imagem).
+
 ### Configuração da busca
 #### Atributo `Search Area`
+
+Quantidade de 'escalas' para a definir o primeiro tamanho da área de busca. Por exemplo, com uma resolução de 300dpi são aproximadamente 11.81 pixel por milímetro, com `Search Area`igual 10 a primeira área de busca seria um quadrado de 10*11.81 pixel de lado. 
+
 #### Atributo `Quantidade máxima de expansões`
+
+Enquanto um objeto de âncora não for encontrado a região de busca irá expandir (de acordo com `Taxa de expansão`) algumas vezes, nunca ultrapassando o limite definidor pela `Quantidade máxima de expansões`
+
 #### Atributo `Taxa de expansão`
+
+O quanto a região deve aumentar a cada expansão. Por exemplo, tendo uma área inicial de busca igual a 100 pixel e a taxa de expansão igual a 0.5, após a primeira iteração a área de busca será expandida para um quadrado de lado 150, após segunda interação para 225, etc. Aumentando a busca em 50% a cada iteração. 
+
+
 ### Configuração características das âncoras
+
 #### Atributo `Área entre`
+
 #### Atributo `Tolerância área`
+
 #### Atributo `Igualdade mínima entre objetos`
 
 ## Configuração da interpretação das regiões do template
