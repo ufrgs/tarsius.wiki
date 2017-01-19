@@ -54,14 +54,30 @@ O quanto a região deve aumentar a cada expansão. Por exemplo, tendo uma área 
 
 #### Atributo `Área entre`
 
+Área mínima e máxima para considerar o objeto durante carregamento e busca das âncoras. Após encontrar a primeira âncora esse valores serão alterados, será usado como referência a área do objeto encontrado e a tolerância definida em `Tolerância área`
+
 #### Atributo `Tolerância área`
+
+Tolerância na busca das âncoras, usado após a primeira âncora ser encontrada. Por exemplo, caso a área da âncora encontrada seja de 1000 pixel e `Tolerância área` seja 0.4 o valor de área mínima e máxima serão, respectivamente, 600 _pixel_ e 1400 _pixel_. 
 
 #### Atributo `Igualdade mínima entre objetos`
 
+Porcentagem mínima de igualdade na comparação de dois objetos. 
+
 ## Configuração da interpretação das regiões do template
+
 #### Atributo `Taxa de preenchimento mínimo para elipses`
+	
+Taxa de preenchimento mínimo para considerar uma elipse preenchida. 
+
 #### Atributo `Tolerância na validação do template`
+	
+Quantidade de diferenças aceitas na comparação da região usada para validação template. Usado somente se o campo `validaReconhecimento` foi definido no template. Considera como diferença enter a maior _string_ (definida em `validaReconhecimento` ou a interpretada durante o processamento) e a [maior subsequência](https://en.wikipedia.org/wiki/Longest_common_subsequence_problem) da segunda _string_.
+
 #### Atributo `Referência dinâmica nos pontos`
+
+Cada região de elipse do _template_ é referenciada pelas quatros âncoras. Caso não seja aplicado todos os pontos terão o mesmo 'peso' na hora definir o ponto real (único). Com o uso de `Referência dinâmica nos pontos` quanto mais próximo da âncora de referência o ponto estiver maior será o seu 'peso' ao definir o ponto real. Essa característica não causa efeito no resultado do processamento quando as imagens processadas não sofreram nenhum tipo de transformação 3D. Caso essas transformações estejam contidas nas imagem, recomenda-se o uso `Referência dinâmica nos pontos` que irá corrigir pequenas alterações 3D presentes na imagem.
+
 
 
 
